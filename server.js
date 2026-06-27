@@ -125,10 +125,20 @@ app.post('/categories', async (req, res) => {
 
 // ===== start =====
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
+
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "OK",
+    uptime: process.uptime(),
+    time: new Date().toISOString(),
+  });
+});
+
 
 app.listen(PORT, () => {
-  console.log(`Server started: http://localhost:${PORT}`);
+  console.log(`Server started on port ${PORT}`);
 });
 // sergiykudrych24_db_user
 // Uuy3nZZc14ZS4kac
